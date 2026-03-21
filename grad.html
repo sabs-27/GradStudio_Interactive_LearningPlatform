@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradStudio - Tech Stack & Architecture</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Tailwind Config & CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#050505',
+                            surface: '#0a0a0a',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                            accent1: '#10b981', /* Emerald */
+                            accent2: '#3b82f6', /* Blue */
+                            accent3: '#8b5cf6', /* Purple */
+                            accent4: '#f59e0b', /* Orange */
+                        }
+                    },
+                    backgroundImage: {
+                        'grid-pattern': `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1h38v38H1V1z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E")`,
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-up': 'fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'gradient-x': 'gradientX 3s ease infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        gradientX: {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Card Utilities */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* Subtle Gradient Text */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Flow Diagram Animation */
+        .flow-line {
+            stroke-dasharray: 10;
+            animation: dash 30s linear infinite;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -1000;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body class="relative min-h-screen bg-brand-dark antialiased selection:bg-brand-accent1 selection:text-white">
+
+    <!-- Background Elements (Grid & Glowing Blobs) -->
+    <div class="fixed inset-0 z-0 pointer-events-none bg-grid-pattern"></div>
+    <div
+        class="fixed top-0 left-1/4 w-96 h-96 bg-brand-accent1/10 rounded-full mix-blend-screen filter blur-[100px] animate-blob z-0">
+    </div>
+    <div
+        class="fixed top-1/4 right-1/4 w-96 h-96 bg-brand-accent2/10 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-2000 z-0">
+    </div>
+    <div
+        class="fixed bottom-0 left-1/3 w-96 h-96 bg-brand-accent3/10 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-4000 z-0">
+    </div>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-6 py-12 sm:py-16 lg:px-8">
+
+        <!-- SECTION 1: HERO TITLE -->
+        <header class="text-center max-w-3xl mx-auto mb-12">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4 animate-fade-up opacity-0"
+                style="animation-delay: 100ms;">
+                <span class="flex h-2 w-2 rounded-full bg-brand-accent1 animate-pulse"></span>
+                <span class="text-xs font-medium text-gray-300 tracking-wide uppercase">System Architecture</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4">
+                <span class="block animate-fade-up opacity-0" style="animation-delay: 200ms;">Engineering Behind</span>
+                <span class="inline-block animate-fade-up opacity-0" style="animation-delay: 300ms;">
+                    <span
+                        class="text-gradient bg-gradient-to-r from-emerald-400 via-blue-500 to-purple-500 animate-gradient-x bg-[length:200%_auto]">GradStudio</span>
+                </span>
+            </h1>
+            <p class="text-base md:text-lg text-gray-400 font-light leading-relaxed animate-fade-up opacity-0 max-w-2xl mx-auto"
+                style="animation-delay: 400ms;">
+                A <span class="text-gray-200 font-medium">full-stack, serverless</span> interactive learning platform
+                built entirely from scratch. Engineered for <span class="text-gray-200 font-medium">extreme
+                    performance</span>, real-time interactions, and global scale at the <span
+                    class="text-gray-200 font-medium">edge</span>.
+            </p>
+        </header>
+
+        <!-- SECTION 2: ARCHITECTURE HIGHLIGHT (Visual Diagram) - MOVED TO TOP -->
+        <section class="mb-24 animate-fade-up opacity-0" style="animation-delay: 500ms;">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-2">The Request Lifecycle</h2>
+                <p class="text-sm md:text-base text-gray-400 max-w-2xl mx-auto">How a user interacts with the GradStudio
+                    distributed architecture.</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 md:p-10 overflow-x-auto">
+                <div class="min-w-[800px] flex items-center justify-between relative">
+
+                    <!-- Background Connecting Line -->
+                    <div
+                        class="absolute left-10 right-10 top-1/2 h-0.5 bg-white/10 -translate-y-1/2 z-0 hidden md:block">
+                    </div>
+
+                    <!-- Node 1: User -->
+                    <div class="relative z-10 flex flex-col items-center group">
+                        <div
+                            class="w-16 h-16 rounded-full bg-brand-surface border border-white/20 flex items-center justify-center shadow-lg group-hover:border-white/50 transition-colors">
+                            <i data-lucide="user" class="text-gray-300 w-8 h-8"></i>
+                        </div>
+                        <span class="mt-4 font-semibold text-white">Client</span>
+                        <span class="text-xs text-gray-500">Browser / Mobile</span>
+                    </div>
+
+                    <!-- Arrow 1 -->
+                    <div class="relative z-10 flex-1 flex justify-center text-brand-accent2">
+                        <svg width="100" height="24" viewBox="0 0 100 24" fill="none" class="opacity-50">
+                            <path d="M0 12H95M95 12L85 2M95 12L85 22" stroke="currentColor" stroke-width="2"
+                                class="flow-line" />
+                        </svg>
+                    </div>
+
+                    <!-- Node 2: CF Edge -->
+                    <div class="relative z-10 flex flex-col items-center group">
+                        <div
+                            class="w-20 h-20 rounded-2xl bg-brand-accent2/10 border border-brand-accent2/30 flex items-center justify-center shadow-[0_0_30px_rgba(59,130,246,0.15)] group-hover:shadow-[0_0_40px_rgba(59,130,246,0.3)] transition-all">
+                            <i data-lucide="cloud" class="text-brand-accent2 w-10 h-10"></i>
+                        </div>
+                        <span class="mt-4 font-semibold text-brand-accent2">Cloudflare Edge</span>
+                        <span class="text-xs text-gray-500">Nearest Datacenter</span>
+                    </div>
+
+                    <!-- Arrow 2 -->
+                    <div class="relative z-10 flex-1 flex justify-center text-brand-accent1">
+                        <svg width="100" height="24" viewBox="0 0 100 24" fill="none" class="opacity-50">
+                            <path d="M0 12H95M95 12L85 2M95 12L85 22" stroke="currentColor" stroke-width="2"
+                                class="flow-line" />
+                        </svg>
+                    </div>
+
+                    <!-- Node 3: Workers -->
+                    <div class="relative z-10 flex flex-col items-center group">
+                        <div
+                            class="w-20 h-20 rounded-2xl bg-brand-accent1/10 border border-brand-accent1/30 flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.15)] group-hover:shadow-[0_0_40px_rgba(16,185,129,0.3)] transition-all">
+                            <i data-lucide="cpu" class="text-brand-accent1 w-10 h-10"></i>
+                        </div>
+                        <span class="mt-4 font-semibold text-brand-accent1">Workers (API)</span>
+                        <span class="text-xs text-gray-500">Business Logic & Auth</span>
+                    </div>
+
+                    <!-- Split Arrows -->
+                    <div class="relative z-10 w-24 h-48 flex flex-col justify-between py-6">
+                        <svg class="absolute inset-0 w-full h-full text-brand-accent3 opacity-50" viewBox="0 0 100 200"
+                            preserveAspectRatio="none">
+                            <path d="M0 100 C 50 100, 50 20, 95 20 M95 20 L85 10 M95 20 L85 30" stroke="currentColor"
+                                stroke-width="2" fill="none" class="flow-line" />
+                            <path d="M0 100 L 95 100 M95 100 L85 90 M95 100 L85 110" stroke="currentColor"
+                                stroke-width="2" fill="none" class="flow-line" />
+                            <path d="M0 100 C 50 100, 50 180, 95 180 M95 180 L85 170 M95 180 L85 190"
+                                stroke="currentColor" stroke-width="2" fill="none" class="flow-line" />
+                        </svg>
+                    </div>
+
+                    <!-- Node 4: Storage Stack -->
+                    <div class="relative z-10 flex flex-col justify-between h-56">
+                        <!-- R2 -->
+                        <div
+                            class="flex items-center gap-3 bg-brand-surface border border-brand-accent3/20 px-4 py-2 rounded-xl group hover:border-brand-accent3/50 transition-colors">
+                            <i data-lucide="layers" class="text-brand-accent3 w-5 h-5"></i>
+                            <div>
+                                <div class="text-sm font-bold text-white">R2 Storage</div>
+                                <div class="text-[10px] text-gray-500">HTML Simulations</div>
+                            </div>
+                        </div>
+                        <!-- D1 -->
+                        <div
+                            class="flex items-center gap-3 bg-brand-surface border border-brand-accent3/20 px-4 py-2 rounded-xl group hover:border-brand-accent3/50 transition-colors">
+                            <i data-lucide="hard-drive" class="text-brand-accent3 w-5 h-5"></i>
+                            <div>
+                                <div class="text-sm font-bold text-white">D1 Database</div>
+                                <div class="text-[10px] text-gray-500">Users, Courses, Data</div>
+                            </div>
+                        </div>
+                        <!-- KV -->
+                        <div
+                            class="flex items-center gap-3 bg-brand-surface border border-brand-accent3/20 px-4 py-2 rounded-xl group hover:border-brand-accent3/50 transition-colors">
+                            <i data-lucide="zap-fast" class="text-brand-accent3 w-5 h-5"></i>
+                            <div>
+                                <div class="text-sm font-bold text-white">KV Store</div>
+                                <div class="text-[10px] text-gray-500">Analytics & Caching</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: TECH STACK CARDS (Bento Grid) -->
+        <section class="mb-32 animate-fade-up opacity-0" style="animation-delay: 600ms;">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white mb-4">The Stack Breakdown</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">A detailed look at the tools that power the platform.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Frontend (Spans 2 columns) -->
+                <div class="glass-card rounded-3xl p-8 md:col-span-2 group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-brand-accent1/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div class="relative z-10">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-brand-accent1/10 flex items-center justify-center border border-brand-accent1/20 mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="layout-template" class="text-brand-accent1 w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Frontend Experience</h3>
+                        <p class="text-gray-400 mb-6">Hyper-optimized, zero-dependency visual layer focusing on raw
+                            performance and immersive interaction.</p>
+
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-brand-accent1"></i> HTML5 & CSS3 (Native)</li>
+                            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-brand-accent1"></i> Tailwind CSS</li>
+                            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-brand-accent1"></i> Vanilla JavaScript</li>
+                            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-brand-accent1"></i> Interactive UI Simulations</li>
+                            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-brand-accent1"></i> KaTeX (Math Rendering)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Backend (Spans 1 column) -->
+                <div class="glass-card rounded-3xl p-8 md:col-span-1 group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-brand-accent2/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div class="relative z-10">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-brand-accent2/10 flex items-center justify-center border border-brand-accent2/20 mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="server-cog" class="text-brand-accent2 w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Serverless Edge</h3>
+                        <p class="text-gray-400 mb-6">Executing code globally with 0ms cold starts across 275+ cities.
+                        </p>
+
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="zap"
+                                    class="w-4 h-4 text-brand-accent2"></i> Cloudflare Workers</li>
+                            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="network"
+                                    class="w-4 h-4 text-brand-accent2"></i> REST API Architecture</li>
+                            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="shield-check"
+                                    class="w-4 h-4 text-brand-accent2"></i> JWT Auth (Access/Refresh)</li>
+                            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="route"
+                                    class="w-4 h-4 text-brand-accent2"></i> Custom Middleware</li>
+                            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="timer"
+                                    class="w-4 h-4 text-brand-accent2"></i> IP Rate Limiting</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- DevOps & Deploy (Spans 1 column) -->
+                <div class="glass-card rounded-3xl p-8 md:col-span-1 group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-brand-accent4/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div class="relative z-10">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-brand-accent4/10 flex items-center justify-center border border-brand-accent4/20 mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="terminal-square" class="text-brand-accent4 w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">DevOps</h3>
+                        <p class="text-gray-400 mb-6">Seamless CI/CD pipelines deploying directly to the edge network.
+                        </p>
+
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="box"
+                                    class="w-4 h-4 text-brand-accent4"></i> Cloudflare Wrangler CLI</li>
+                            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="github"
+                                    class="w-4 h-4 text-brand-accent4"></i> GitHub Version Control</li>
+                            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="globe-2"
+                                    class="w-4 h-4 text-brand-accent4"></i> Edge Deployment</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Database & Storage (Spans 2 columns) -->
+                <div class="glass-card rounded-3xl p-8 md:col-span-2 group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-brand-accent3/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div class="relative z-10">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-brand-accent3/10 flex items-center justify-center border border-brand-accent3/20 mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="database" class="text-brand-accent3 w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Data & Storage Architecture</h3>
+                        <p class="text-gray-400 mb-6">Distributed relational logic paired with globally replicated
+                            object storage and caching.</p>
+
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <li class="flex items-start gap-3 text-gray-300">
+                                <i data-lucide="hard-drive" class="w-5 h-5 text-brand-accent3 mt-0.5"></i>
+                                <div><strong class="text-white block">Cloudflare D1</strong> SQLite-based relational
+                                    database at the edge.</div>
+                            </li>
+                            <li class="flex items-start gap-3 text-gray-300">
+                                <i data-lucide="layers" class="w-5 h-5 text-brand-accent3 mt-0.5"></i>
+                                <div><strong class="text-white block">Cloudflare R2</strong> Object storage for dynamic
+                                    HTML simulation assets.</div>
+                            </li>
+                            <li class="flex items-start gap-3 text-gray-300">
+                                <i data-lucide="zap-fast" class="w-5 h-5 text-brand-accent3 mt-0.5"></i>
+                                <div><strong class="text-white block">Cloudflare KV</strong> Low-latency global caching
+                                    layer.</div>
+                            </li>
+                            <li class="flex items-start gap-3 text-gray-300">
+                                <i data-lucide="search" class="w-5 h-5 text-brand-accent3 mt-0.5"></i>
+                                <div><strong class="text-white block">FTS5 Engine</strong> Ultra-fast full-text search
+                                    implementation.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: FEATURE HIGHLIGHTS -->
+        <section class="animate-fade-up opacity-0" style="animation-delay: 700ms;">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-2">Core Features Built</h2>
+                <p class="text-gray-400">Beyond the stack—what the architecture actually powers.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4">
+
+                <!-- Feature Badge 1 -->
+                <div
+                    class="flex items-center gap-3 px-6 py-3 rounded-full bg-white/[0.02] border border-white/10 hover:bg-white/[0.05] hover:border-white/20 transition-all cursor-default group">
+                    <div
+                        class="p-1.5 rounded-full bg-blue-500/20 text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                        <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-gray-300 font-medium tracking-wide text-sm">Interactive Simulation Engine</span>
+                </div>
+
+                <!-- Feature Badge 2 -->
+                <div
+                    class="flex items-center gap-3 px-6 py-3 rounded-full bg-white/[0.02] border border-white/10 hover:bg-white/[0.05] hover:border-white/20 transition-all cursor-default group">
+                    <div
+                        class="p-1.5 rounded-full bg-purple-500/20 text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition-colors">
+                        <i data-lucide="library" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-gray-300 font-medium tracking-wide text-sm">Course & Module System</span>
+                </div>
+
+                <!-- Feature Badge 3 -->
+                <div
+                    class="flex items-center gap-3 px-6 py-3 rounded-full bg-white/[0.02] border border-white/10 hover:bg-white/[0.05] hover:border-white/20 transition-all cursor-default group">
+                    <div
+                        class="p-1.5 rounded-full bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                        <i data-lucide="fingerprint" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-gray-300 font-medium tracking-wide text-sm">Custom Auth & Security</span>
+                </div>
+
+                <!-- Feature Badge 5 -->
+                <div
+                    class="flex items-center gap-3 px-6 py-3 rounded-full bg-white/[0.02] border border-white/10 hover:bg-white/[0.05] hover:border-white/20 transition-all cursor-default group">
+                    <div
+                        class="p-1.5 rounded-full bg-pink-500/20 text-pink-400 group-hover:bg-pink-500 group-hover:text-white transition-colors">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-gray-300 font-medium tracking-wide text-sm">Real-time Analytics</span>
+                </div>
+
+                <!-- Feature Badge 6 -->
+                <div
+                    class="flex items-center gap-3 px-6 py-3 rounded-full bg-white/[0.02] border border-white/10 hover:bg-white/[0.05] hover:border-white/20 transition-all cursor-default group">
+                    <div
+                        class="p-1.5 rounded-full bg-cyan-500/20 text-cyan-400 group-hover:bg-cyan-500 group-hover:text-white transition-colors">
+                        <i data-lucide="settings-2" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-gray-300 font-medium tracking-wide text-sm">Admin CMS Management</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
